@@ -1,0 +1,305 @@
+{
+	"name": "Hero Video on Curved LED Wall",
+	"slug": "led-wall",
+	"version": 1,
+	"description": "Your image or video plays across the inner concave surface of a large, cinematic curved LED wall, lit like a virtual production stage with a subtle LED-pixel grid, floor reflection, and pointer parallax.",
+	"dependencies": [
+		"three"
+	],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"three",
+		"3d",
+		"led",
+		"wall",
+		"curved",
+		"video",
+		"screen",
+		"agency",
+		"portfolio",
+		"stage",
+		"cinematic",
+		"virtual-production"
+	],
+	"category": "Product",
+	"featured": true,
+	"poster": "/images/heroes/led-wall.png",
+	"install": {
+		"package": "@crazygl/hero-led-wall"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsImages": true,
+		"supportsVideo": true,
+		"supportsTransparency": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Built for the stage.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "A 120\u00b0 curved LED wall wraps the back of the stage, playing your reel in cinematic widescreen.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>Curved canvas</h2><p>A 120\u00b0 arc wraps the back of the stage, soaked in your colour.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Pixel-perfect</h2><p>A subtle LED grid sells the wall as a real cinematic display.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Built for the stage.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Media",
+				"fields": [
+					{
+						"id": "wallMedia",
+						"label": "Media (image or video)",
+						"type": "media",
+						"default": "https://crazygl.com/samples/nature4.avif",
+						"description": "Upload an image OR a video (mp4/webm). Default is a sample nature backdrop. The wall preserves the media's native aspect (cover-fit)."
+					},
+					{
+						"id": "mediaOffsetX",
+						"label": "Screen X offset",
+						"type": "slider",
+						"default": 0,
+						"min": -2,
+						"max": 2,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Horizontal offset of the screen image on the wall."
+					},
+					{
+						"id": "mediaOffsetY",
+						"label": "Screen Y offset",
+						"type": "slider",
+						"default": 0,
+						"min": -2,
+						"max": 2,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Vertical offset of the screen image on the wall."
+					},
+					{
+						"id": "screenZ",
+						"label": "Screen Z (depth)",
+						"type": "slider",
+						"default": 0,
+						"min": -4,
+						"max": 4,
+						"step": 0.05,
+						"unit": "world",
+						"description": "Pushes the curved wall closer to (-) or further from (+) the camera."
+					}
+				]
+			},
+			{
+				"label": "Wall",
+				"fields": [
+					{
+						"id": "wallCurvature",
+						"label": "Wall curvature",
+						"type": "slider",
+						"default": 100,
+						"min": 0,
+						"max": 180,
+						"step": 1,
+						"unit": "\u00b0",
+						"description": "Arc subtended by the curved wall. 0 = flat panel, 180 = full half-pipe wrap. 60-140\u00b0 is the cinematic sweet spot."
+					},
+					{
+						"id": "wallRadius",
+						"label": "Wall radius",
+						"type": "slider",
+						"default": 9,
+						"min": 5,
+						"max": 15,
+						"step": 0.1,
+						"description": "Distance from camera origin to the wall surface. Larger = wall sits further back and reads flatter."
+					},
+					{
+						"id": "wallHeight",
+						"label": "Wall height",
+						"type": "slider",
+						"default": 7,
+						"min": 3,
+						"max": 10,
+						"step": 0.1,
+						"description": "Vertical extent of the wall in world units."
+					},
+					{
+						"id": "wallEmissive",
+						"label": "Wall emissive",
+						"type": "slider",
+						"default": 1.5,
+						"min": 0,
+						"max": 3,
+						"step": 0.05,
+						"description": "How brightly the LED panel emits. 1.0-2.0 reads as a working LED wall in the dark studio. Above 2.5 starts to blow out highlights."
+					},
+					{
+						"id": "pixelGridStrength",
+						"label": "Pixel grid strength",
+						"type": "slider",
+						"default": 0.06,
+						"min": 0,
+						"max": 0.3,
+						"step": 0.005,
+						"description": "Visibility of the LED-pixel grid pattern. 0.04-0.10 reads as a real LED panel; above 0.20 turns into a hard mesh."
+					},
+					{
+						"id": "pixelDensity",
+						"label": "Pixel density",
+						"type": "slider",
+						"default": 200,
+						"min": 50,
+						"max": 400,
+						"step": 5,
+						"description": "Pixels per world unit. Higher = finer LED dot pitch."
+					}
+				]
+			},
+			{
+				"label": "Atmosphere",
+				"fields": [
+					{
+						"id": "studioLightWarmth",
+						"label": "Studio light warmth",
+						"type": "slider",
+						"default": 0.4,
+						"min": 0,
+						"max": 1,
+						"step": 0.05,
+						"description": "0 = cool blue ambient, 1 = warm amber tungsten. 0.3-0.5 reads as a TV studio."
+					},
+					{
+						"id": "floorReflection",
+						"label": "Floor reflection",
+						"type": "slider",
+						"default": 0.3,
+						"min": 0,
+						"max": 0.6,
+						"step": 0.01,
+						"description": "Strength of the floor reflection beneath the wall. 0.2-0.4 reads as a polished studio floor."
+					},
+					{
+						"id": "vignetteStrength",
+						"label": "Vignette strength",
+						"type": "slider",
+						"default": 0.6,
+						"min": 0,
+						"max": 1,
+						"step": 0.05,
+						"description": "Corner darkening of the wall fragment. 0.5-0.7 frames the wall cinematically."
+					},
+					{
+						"id": "transparentBackground",
+						"label": "Transparent background",
+						"type": "toggle",
+						"default": false,
+						"description": "Hide the page background gradient and render the wall over the section's existing background."
+					},
+					{
+						"id": "bgColor",
+						"label": "Background",
+						"type": "color",
+						"default": "#02040a",
+						"showWhen": {
+							"transparentBackground": false
+						},
+						"description": "Background fill behind the wall (visible at the canvas edges)."
+					}
+				]
+			},
+			{
+				"label": "Motion",
+				"fields": [
+					{
+						"id": "parallaxStrength",
+						"label": "Pointer parallax",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 1,
+						"step": 0.05,
+						"description": "Pointer-driven camera tilt strength. 0 = locked camera, 1 = strong follow."
+					}
+				]
+			}
+		]
+	}
+}

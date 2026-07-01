@@ -1,0 +1,71 @@
+{
+	"name": "@crazygl/hero-led-wall",
+	"version": "0.1.1",
+	"description": "Hero Video on Curved LED Wall — Your image or video plays across the inner concave surface of a large, cinematic curved LED wall, lit like a virtual production stage with a subtle LED-pixel grid, floor reflection, and… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.184.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/led-wall",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-led-wall.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"led",
+		"wall",
+		"curved",
+		"video",
+		"screen",
+		"agency",
+		"portfolio",
+		"stage",
+		"cinematic",
+		"virtual-production",
+		"led-wall",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-led-wall/issues"
+	}
+}
